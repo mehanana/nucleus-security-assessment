@@ -247,7 +247,60 @@ Prompt #3:
 
 ## Problem 2: Calculator
 
+# Follow Up Questions:
+
+1. How far were you able to get with the exercise?
+
+- I was able to complete it with ample time.
+
+2. What challenges did you encounter in the process?
+
+- I struggled a little to get the calculator to run, but that was because I had another application running on the same port.
+
+3. If you were given unlimited time, what additional functionality would you include?
+
+- I would try to add more operations, and even a graphing option for the user. Right now, I modeled off of a simple scientific calculator, but I think an online graphing calculator would be very helpful for users.
+
+4. If you used AI, please include all of your prompts and answer the following questions.
+
+- When given very clear prompts, the AI did well at following them. Even when prompts weren't that detailed, if it wasn't the first prompt, the AI was able to use previously given prompts as context clues and accurately return what I expected.
+- When I ran into some errors, such as the localhost not running because 3000 was in use, the AI kept giving the same fx, even though it didn't work for me. I had to start a new chat and give it a clean slate with no previous context for it to work properly and give me a solution. I also reworded my prompts to be more clear and give more information.
+
+
 Prompt 1:
+I need to create a calculator web application. It requires both a backend and a frontend aspect. I want to build this using Nest.js and SQL (sqllite) for backend and database storage and use React, Typescript, and Tailwind CSS for frontend. Give me the file structure for this.
+
+- I wanted Claude to give me a file structure for the project based on my tech stack.
+- Claude did as expected. I needed further prompting to work on the rest of the app.
+
+
+
+Prompt 2:
+Give me a prompt I can put into cursor so it can start developing the backend thoroughly.
+
+- I wanted Claude to give me a prompt to build the backend with all the necessary information so I wouldn't miss any details.
+- Claude did as expected and gave a long and thorough prompt.
+
+
+Prompt 3:
+Give me a prompt I can put into cursor so it can start developing the frontend thoroughly.
+- I wanted Claude to give me a prompt to build the frontend with all the necessary information so I wouldn't miss any details.
+- Claude did as expected and gave a long and thorough prompt.
+
+
+Prompt 4:
+Given this image of a color palette, return the hex codes of each color and what color each aspect of the calculator program should be.
+- I wanted Claude to give me an organized response labelling each color, hex code, and the items in the program that need to be that color (eg. buttons, background, etc.)
+- Claude returned what I expected.
+
+Prompt 5:
+Give me a prompt I can put into cursor so it can create a proper .gitignor file and ignore all the necessary files.
+- I wanted Claude to give me a prompt to make a .gitignore file so I wouldn't miss anything.
+- Claude did as expected.
+
+
+
+Prompt 6:
 I need to create a calculator web application in a monorepo. It requires both a backend and a frontend aspect. I want to build this using Nest.js and SQL (sqllite) for backend and database storage and use React, Typescript, and Tailwind CSS for frontend. Here is the project structure: calculator-app/
 ├── README.md
 ├── package.json
@@ -275,10 +328,12 @@ I need to create a calculator web application in a monorepo. It requires both a 
     └── vite.config.ts First, download all necessary packages and create this structure
 
 
+- I wanted Cursor to set up a file structure and download all the necessary packages for the calculator. I also wanted it to follow the specific stack that I gave it.
+- Cursor did exactly as I expected. I needed further prompting to complete the project.
 
 
 
-Prompt 2:
+Prompt 7:
 
 Build the backend for a full-stack calculator web application. Do not deviate from the stack or structure specified.Stack:
 
@@ -309,3 +364,112 @@ Other requirements:
 
 All files must be complete and immediately runnable with no placeholders
 package.json must include all necessary dependencies so npm install && npm run start:dev works out of the box
+
+
+- I wanted Cursor to start building the backend for the project, giving it instructions on what functionalities I wanted for this.
+- Cursor did as expected and created a working backend.
+
+
+Prompt 8:
+
+Build the frontend for a full-stack calculator web application. Supported operations:
+The calculator UI must support the following six operations:
+
+Addition — button displays +, sends + in expression
+Subtraction — button displays -, sends - in expression
+Multiplication — button displays ×, sends * in expression
+Division — button displays ÷, sends / in expression
+Exponentiation — button displays xʸ, appends ^ to the expression
+Square root — button displays √, wraps the current display value in sqrt(...) and sends it immediately as the full expression   Component requirements:
+Calculator.tsx
+
+Maintains a display string in local state representing the current expression being built
+Buttons for digits 0–9, a decimal point ., all six operators above, C (clear), ⌫ (backspace one character), and = (submit)
+On =, send a POST request to http://localhost:3000/calculator/calculate with body { expression: string }
+On success, display the result on screen and trigger a history refresh
+On error (e.g. divide by zero, sqrt of negative), display a clear error message on screen instead of crashing
+The display should show the expression being built as the user clicks buttons, and replace it with the result after = is pressed   History.tsx
+
+On mount and whenever a new calculation is submitted, fetch from GET http://localhost:3000/calculator/history
+Display each past calculation as expression = result in a scrollable list, newest first
+Show a subtle empty state message if no history exists yet
+Accept a refreshTrigger prop (a number that increments on each new calculation) so App.tsx can signal when to re-fetch
+
+App.tsx
+
+Manages refreshTrigger state as a number, passes it to History.tsx
+Renders both Calculator.tsx and History.tsx side by side on desktop, stacked on mobile
+Layout should be clean and centered on the page   Styling requirements:
+
+Use only Tailwind CSS utility classes — no custom CSS files
+The calculator should look like a real calculator: dark background, rounded buttons, clear visual grouping of number buttons vs operator buttons vs action buttons
+Operator buttons should be a distinct accent color (e.g. orange or blue) to differentiate them from digit buttons
+The display area should show the current expression in a large, readable font, right-aligned
+The history panel should have a fixed max height with overflow scroll so it doesn't push the layout around   Other requirements:
+
+All API calls must point to http://localhost:3000
+Use only useState and useEffect for state management — no external libraries like Redux or Zustand
+All files must be complete and immediately runnable with no placeholders
+package.json must include all necessary dependencies so npm install && npm run dev works out of the box
+
+- I wanted Cursor to start building the frontend for the project, giving it instructions on what features should be displayed and how it should work and look.
+- Cursor did as expected, but there were some issues with styling that I would fix in later prompts.
+
+
+
+Prompt 9:
+Add a .gitignore file at the root of the monorepo. It should ignore the following:
+node_modules/
+*.sqlite
+.env
+dist/
+Make sure this .gitignore is placed at the root of the project (calculator-app/) so it covers both the backend/ and frontend/ directories. Do not create separate .gitignore files in subdirectories.
+
+- I wanted Cursor to create a .gitignore file to exclude the given files in the project.
+- Cursor did as expected.
+
+
+
+
+Prompt 10:
+@c:\Users\mehan\.cursor\projects\c-Users-mehan-OneDrive-nucleus-security-intern-assessment-nucleus-security-assessment\terminals\5.txt:600-618  
+I'm getting this error when I run "npm run dev" for frontend in my terminal. Give me some possible fixes for this.
+
+- I wanted Cursor to help me debug my error.
+- Cursor did as expected and gave me the proper npm run dev prompts to input into my terminal.
+
+
+
+Prompt 11:
+The styling isn't showing up on local host. Give me some possible fixes for this.
+
+- I wanted Cursor to fix the issue of the styling not showing up when I opened the page.
+- Cursor did as expected and fixed the issue.
+
+
+
+Prompt 12:
+Use this color scheme for the calculator frontend css styling: Display area — #3D3270 background, #EDE8D8 text
+Digit buttons (0–9, .) — #A8B8D0 background, #3D3270 text
+Basic operators (+, -, ×, ÷) — #9B8AB4 background, #EDE8D8 text
+Special operators (√, xʸ) — #9B8AB4 background, #EDE8D8 text
+Clear & backspace — #A8C4B8 background, #3D3270 text
+Equals — #7B4F9E background, #EDE8D8 text
+Overall app background — #7B9BAF
+
+- I wanted Cursor to replace the current colors with the given ones.
+- It did as expected, except it made the add, subtract, multiply, and divide button a color that I didn't like when it was displayed, so I needed to feed in another prompt to change that.
+
+
+Prompt 13:
+The background of the plus, minus, multiply, and divide signs should also be light purple.
+
+- I wanted Cursor to fix the buttons to be the proper color based on the color scheme.
+- Cursor did as expected.
+
+
+Prompt 14:
+Add a button to the top right corner that allows users to switch between the current color scheme and a colorblind friendly one.
+
+- I wanted to make the calculator more user-friendly, so I wanted to add a button that would allow people to change the color scheme to a colorblind-friendly one.
+- Cursor did as expected.
