@@ -241,3 +241,71 @@ Prompt #3:
 
 - I was hoping Claude would identify some well written lines of code to add to the PR so it wouldn't just be critisism.
 - Claude did what I expected and returned the updated md file.
+
+
+
+
+## Problem 2: Calculator
+
+Prompt 1:
+I need to create a calculator web application in a monorepo. It requires both a backend and a frontend aspect. I want to build this using Nest.js and SQL (sqllite) for backend and database storage and use React, Typescript, and Tailwind CSS for frontend. Here is the project structure: calculator-app/
+├── README.md
+├── package.json
+├── backend/
+│   ├── src/
+│   │   ├── app.module.ts
+│   │   ├── main.ts
+│   │   └── calculator/
+│   │       ├── calculator.module.ts
+│   │       ├── calculator.controller.ts
+│   │       ├── calculator.service.ts
+│   │       └── calculation.entity.ts
+│   ├── package.json
+│   ├── tsconfig.json
+│   └── .env
+└── frontend/
+    ├── src/
+    │   ├── main.tsx
+    │   ├── App.tsx
+    │   └── components/
+    │       ├── Calculator.tsx
+    │       └── History.tsx
+    ├── package.json
+    ├── tsconfig.json
+    └── vite.config.ts First, download all necessary packages and create this structure
+
+
+
+
+
+Prompt 2:
+
+Build the backend for a full-stack calculator web application. Do not deviate from the stack or structure specified.Stack:
+
+NestJS, TypeORM, SQLite (via better-sqlite3), @nestjs/config Supported operations:
+The calculator service must support the following six operations:
+
+Addition (+)
+Subtraction (-)
+Multiplication (*)
+Division (/) — throw a BadRequestException if the divisor is zero
+Exponentiation (^) — raises a base to a power, e.g. 2 ^ 3 = 8
+Square root (sqrt) — unary operation applied to a single number, e.g. sqrt(9) = 3. Throw a BadRequestException if the input is negative.
+
+Requirements:
+
+One entity: Calculation with fields id, expression (string), result (float), createdAt (timestamp)
+Two endpoints:
+
+POST /calculator/calculate — accepts { expression: string }, parses and evaluates it using a custom parser (do NOT use eval()), saves the expression and result to the SQLite database, and returns { result: number }
+GET /calculator/history — returns all past calculations ordered by createdAt descending
+
+
+The expression parser in calculator.service.ts should handle operator precedence correctly (e.g. 2 + 3 * 4 = 14, not 20). Use a proper recursive descent parser or the shunting-yard algorithm — do not use eval() or any external math parsing library.
+Enable CORS in main.ts so the frontend on port 5173 can reach the backend on port 3000
+Load DB_PATH from .env via @nestjs/config. Default to ./db/database.sqlite if not set.
+
+Other requirements:
+
+All files must be complete and immediately runnable with no placeholders
+package.json must include all necessary dependencies so npm install && npm run start:dev works out of the box
